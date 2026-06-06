@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wavelength — Podcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Archivo+Narrow:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #0c0c0c;
+  --dark: #111111;
+  --dark-2: #161616;
+  --gold: #d4a843;
+  --gold-m: #c6a26b;
+  --gold-dim: rgba(212,168,67,0.12);
+  --gold-glow: rgba(212,168,67,0.25);
+  --text: #f0ece4;
+  --text-dim: rgba(240,236,228,0.65);
+  --muted: #8a8278;
+  --border: rgba(212,168,67,0.12);
+  --border-hover: rgba(212,168,67,0.5);
+  --red: #c0392b;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Archivo', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12,12,12,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+}
+
+.nav-logo span {
+  font-style: normal;
+  color: var(--text);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: -4px;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Archivo Narrow', sans-serif;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+.nav-live {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-family: 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse-red 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ─── TICKER ──────────────────────────────────────── */
+.ticker-wrap {
+  background: var(--gold);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.4rem 0;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 0;
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 3rem;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.ticker-sep {
+  color: rgba(12,12,12,0.35);
+  font-size: 1rem;
+}
+
+/* ─── SHARED SECTION STYLES ───────────────────────── */
+.section {
+  padding: var(--spacing-xl) 2rem;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1em;
+}
+
+.section-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.see-all {
+  color: var(--gold);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.2s;
+}
+
+.see-all:hover { gap: 0.7rem; }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ─── 1. FEATURED EPISODE (HERO) ──────────────────── */
+.featured-hero {
+  padding: var(--spacing-lg) 2rem var(--spacing-xl);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.featured-wrap {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 0;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.featured-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.featured-content {
+  padding: 4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  width: fit-content;
+  margin-bottom: 2.5rem;
+}
+
+.featured-vol {
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.featured-desc {
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.featured-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+
+.btn-play {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 1rem 2rem;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-play:hover {
+  background: var(--text);
+  transform: translateY(-2px);
+}
+
+.btn-play svg { flex-shrink: 0; }
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-hover);
+  padding: 1rem 1.6rem;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Waveform */
+.waveform-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  flex: 1;
+}
+
+.waveform-bar {
+  flex: 1;
+  background: rgba(212,168,67,0.2);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.waveform-bar.played { background: var(--gold); }
+
+.waveform-time {
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Featured Image Side */
+.featured-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.featured-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%);
+  transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+.featured-wrap:hover .featured-image-wrap img {
+  transform: scale(1.04);
+  filter: grayscale(0%);
+}
+
+.featured-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(12,12,12,0.6) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.featured-ep-number {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: rgba(212,168,67,0.15);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.featured-tags {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(12,12,12,0.8);
+  border: 1px solid var(--border-hover);
+  color: var(--gold);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  backdrop-filter: blur(8px);
+}
+
+/* ─── 2. OVERLAY CARD GRID ─────────────────────────── */
+.overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.overlay-grid .overlay-card-lg {
+  grid-column: 1 / 3;
+}
+
+.overlay-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 3/4;
+  background: var(--dark);
+  border: 1px solid var(--border);
+}
+
+.overlay-card-lg { aspect-ratio: 16/10; }
+
+.overlay-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: brightness(0.6) saturate(0.8);
+}
+
+.overlay-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.4) saturate(0.6);
+}
+
+.overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12,12,12,0.95) 0%, rgba(12,12,12,0.3) 50%, transparent 100%);
+  transition: opacity 0.4s;
+}
+
+.overlay-info {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.overlay-card-lg .overlay-info { padding: 2.5rem 3rem; }
+
+.overlay-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.7rem;
+  width: fit-content;
+}
+
+.overlay-ep-num {
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.68rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.overlay-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+
+.overlay-card-lg .overlay-title {
+  font-size: 1.8rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.overlay-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.overlay-hover-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.overlay-card:hover .overlay-hover-content { opacity: 1; }
+
+.overlay-play-big {
+  width: 72px;
+  height: 72px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  transform: scale(0.8);
+  transition: transform 0.3s;
+}
+
+.overlay-card:hover .overlay-play-big { transform: scale(1); }
+
+/* ─── PLACEHOLDER IMAGES (CSS gradients as fallback) ─*/
+.img-placeholder-1 { background: linear-gradient(135deg, #1a1209, #3d2b09, #1a1209); }
+.img-placeholder-2 { background: linear-gradient(135deg, #0a1a0a, #112b11, #0a1a0a); }
+.img-placeholder-3 { background: linear-gradient(135deg, #0a0a1a, #11112b, #0a0a1a); }
+.img-placeholder-4 { background: linear-gradient(135deg, #1a0a0a, #2b1111, #1a0a0a); }
+.img-placeholder-5 { background: linear-gradient(135deg, #1a0a1a, #2b112b, #1a0a1a); }
+
+.fake-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">
+    Wavelength
+    <span>Podcast Network</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Episodes</a></li>
+    <li><a href="#">Series</a></li>
+    <li><a href="#">Charts</a></li>
+    <li><a href="#">Hosts</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-live">
+    <div class="live-dot"></div>
+    Live Now
+  </div>
+</nav>
+
+<!-- ── TICKER ────────────────────────────────────── -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item">New Episode <span class="ticker-sep">✦</span> The Future of Sound</div>
+    <div class="ticker-item">Vol. 47 — Out Now <span class="ticker-sep">✦</span> Masters of Narrative</div>
+    <div class="ticker-item">Season 3 <span class="ticker-sep">✦</span> Deep Dive Into Culture</div>
+    <div class="ticker-item">Trending This Week <span class="ticker-sep">✦</span> Breaking the Silence</div>
+    <div class="ticker-item">New Episode <span class="ticker-sep">✦</span> The Future of Sound</div>
+    <div class="ticker-item">Vol. 47 — Out Now <span class="ticker-sep">✦</span> Masters of Narrative</div>
+    <div class="ticker-item">Season 3 <span class="ticker-sep">✦</span> Deep Dive Into Culture</div>
+    <div class="ticker-item">Trending This Week <span class="ticker-sep">✦</span> Breaking the Silence</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 1. FEATURED EPISODE HERO                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="featured-hero">
+  <div class="section-header" style="text-align:left; margin-bottom: 1.5rem;">
+    <div class="eyebrow">Featured Episode</div>
+    <div class="section-title">This Week's <em>Pick</em></div>
+  </div>
+
+  <div class="featured-wrap">
+    <div class="featured-content">
+      <div>
+        <div class="featured-badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+          Editor's Choice
+        </div>
+        <div class="featured-vol">Volume 47 &nbsp;·&nbsp; Season 3</div>
+        <h1 class="featured-title">The Silence Between<br>Every Note</h1>
+        <p class="featured-desc">An intimate conversation with composer Nadia Muratova about the spaces music leaves behind — and why the most powerful moments in sound are the ones we don't hear.</p>
+        <div class="featured-meta">
+          <div class="meta-item">
+            <span class="meta-label">Host</span>
+            <span class="meta-value">James Osei</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duration</span>
+            <span class="meta-value">1h 24m</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Released</span>
+            <span class="meta-value">May 28, 2025</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Plays</span>
+            <span class="meta-value">48.2K</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="waveform-row">
+          <span class="waveform-time">28:14</span>
+          <div class="waveform" id="waveform"></div>
+          <span class="waveform-time">1:24:06</span>
+        </div>
+        <div class="featured-actions">
+          <button class="btn-play">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play Episode
+          </button>
+          <button class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            Share
+          </button>
+          <button class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-image-wrap">
+      <div class="featured-image-overlay"></div>
+      <div class="fake-img img-placeholder-1">🎙️</div>
+      <div class="featured-ep-number">47</div>
+      <div class="featured-tags">
+        <span class="tag">Music</span>
+        <span class="tag">Culture</span>
+        <span class="tag">Interview</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="max-width:1360px; margin: 0 auto;">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 2. OVERLAY CARD GRID — CURATED PICKS          -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-row">
+      <div>
+        <div class="eyebrow">Curated Picks</div>
+        <h2 class="section-title">Must-<em>Listen</em></h2>
+      </div>
+      <a href="#" class="see-all">Browse All →</a>
+    </div>
+  </div>
+
+  <div class="overlay-grid">
+    <!-- Large card -->
+    <div class="overlay-card overlay-card-lg">
+      <div class="fake-img img-placeholder-1" style="width:100%;height:100%;position:absolute;inset:0;font-size:6rem;">🎙️</div>
+      <div class="overlay-gradient"></div>
+      <div class="overlay-hover-content">
+        <div class="overlay-play-big">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <span class="overlay-tag">Featured Series</span>
+        <div class="overlay-ep-num">Episode 47 · Vol. 3</div>
+        <div class="overlay-title">The Architecture of Sound</div>
+        <div class="overlay-meta">
+          <span>James Osei</span>
+          <span>·</span>
+          <span>1h 24m</span>
+          <span>·</span>
+          <span>48.2K plays</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small card 1 -->
+    <div class="overlay-card">
+      <div class="fake-img img-placeholder-3" style="width:100%;height:100%;position:absolute;inset:0;font-size:4rem;">🔭</div>
+      <div class="overlay-gradient"></div>
+      <div class="overlay-hover-content">
+        <div class="overlay-play-big">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <div class="overlay-ep-num">Ep. 45</div>
+        <div class="overlay-title">Dark Matter<br>& Cosmic Silence</div>
+        <div class="overlay-meta">
+          <span>Science</span>
+          <span>·</span>
+          <span>1h 12m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small card 2 -->
+    <div class="overlay-card">
+      <div class="fake-img img-placeholder-2" style="width:100%;height:100%;position:absolute;inset:0;font-size:4rem;">🌿</div>
+      <div class="overlay-gradient"></div>
+      <div class="overlay-hover-content">
+        <div class="overlay-play-big">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <div class="overlay-ep-num">Ep. 46</div>
+        <div class="overlay-title">When Did We Stop<br>Being Present?</div>
+        <div class="overlay-meta">
+          <span>Philosophy</span>
+          <span>·</span>
+          <span>58m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small card 3 -->
+    <div class="overlay-card">
+      <div class="fake-img img-placeholder-4" style="width:100%;height:100%;position:absolute;inset:0;font-size:4rem;">🎨</div>
+      <div class="overlay-gradient"></div>
+      <div class="overlay-hover-content">
+        <div class="overlay-play-big">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <div class="overlay-ep-num">Ep. 44</div>
+        <div class="overlay-title">Why Ugly Art<br>Matters Most</div>
+        <div class="overlay-meta">
+          <span>Art & Design</span>
+          <span>·</span>
+          <span>45m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small card 4 -->
+    <div class="overlay-card">
+      <div class="fake-img img-placeholder-5" style="width:100%;height:100%;position:absolute;inset:0;font-size:4rem;">🏛️</div>
+      <div class="overlay-gradient"></div>
+      <div class="overlay-hover-content">
+        <div class="overlay-play-big">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <div class="overlay-ep-num">Ep. 43</div>
+        <div class="overlay-title">Empires Forgotten<br>Before They Fell</div>
+        <div class="overlay-meta">
+          <span>History</span>
+          <span>·</span>
+          <span>1h 3m</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
